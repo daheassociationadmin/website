@@ -1,234 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-HK">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>數字及人文教育協會 | Digital and Humanities Education Association</title>
-<meta name="description" content="數字及人文教育協會：以數字驅動創新，以人文傳承教育。推動數字科技與教育、人文領域的融合與創新。">
-<meta property="og:title" content="數字及人文教育協會">
-<meta property="og:description" content="以數字驅動創新，以人文傳承教育">
-<meta property="og:image" content="https://daheassociation.com/images/hero.jpg">
-<meta property="og:url" content="https://daheassociation.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231f3a5f'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23f3f1ec' font-family='serif'>數</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f3f1ec;
-    --paper: #ebe8e1;
-    --ink: #22252b;
-    --muted: #5d6169;
-    --navy: #1f3a5f;
-    --accent: #e3b23c;
-    --line: #d6d2c8;
-    --serif: "Noto Serif TC", "Songti TC", serif;
-    --sans: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.8; }
-  img { max-width: 100%; display: block; }
-  a { color: var(--navy); }
-  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
-
-  /* Header */
-  header.site { position: sticky; top: 0; z-index: 10; background: rgba(243,241,236,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .brand { font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav a:hover { color: var(--navy); }
-
-  /* Hero */
-  .hero { position: relative; min-height: min(78vh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,22,34,.15) 30%, rgba(15,22,34,.78)); }
-  .hero .wrap { position: relative; z-index: 1; padding-block: 72px; }
-  .hero .kicker { font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-  .hero h1 { font-family: var(--serif); font-size: clamp(36px, 6vw, 64px); line-height: 1.2; margin: 0 0 12px; }
-  .hero p.tagline { font-size: clamp(18px, 2.4vw, 24px); margin: 0; opacity: .95; }
-
-  section { padding-block: 96px; }
-  .eyebrow { font-size: 13px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin: 0 0 6px; }
-  h2 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 38px); margin: 0 0 32px; line-height: 1.3; }
-  h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--accent); border-radius: 2px; margin-top: 14px; }
-
-  /* Mission */
-  .mission { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-  .mission figure { margin: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; }
-  .mission figure img { width: 100%; height: 100%; object-fit: cover; }
-  .mission ol { list-style: none; padding: 0; margin: 0; counter-reset: m; }
-  .mission li { counter-increment: m; position: relative; padding: 0 0 28px 64px; }
-  .mission li::before { content: "0" counter(m); position: absolute; left: 0; top: -4px; font-family: var(--serif); font-size: 30px; color: var(--navy); font-weight: 700; }
-  .mission li + li { border-top: 1px solid var(--line); padding-top: 28px; }
-  .mission li + li::before { top: 24px; }
-
-  /* Members */
-  #members { background: var(--paper); }
-  .members-photo { border-radius: 6px; overflow: hidden; margin: 0 0 56px; }
-  .members-photo img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
-  .members { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
-  .members h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 18px; }
-  .roles { list-style: none; margin: 0; padding: 0; }
-  .roles li { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .roles .role { color: var(--muted); min-width: 5em; }
-  .roles .name { font-weight: 500; }
-  .advisors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-  .advisors li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .advisors .name { display: block; font-weight: 500; }
-  .advisors .title { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
-
-  /* Partners */
-  .partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
-  .partners li { background: #fff; border: 1px solid var(--line); border-radius: 6px; height: 120px; display: flex; align-items: center; justify-content: center; padding: 18px 22px; }
-  .partners img { max-height: 100%; max-width: 100%; object-fit: contain; }
-  .partner-photo { margin: 40px 0 0; border-radius: 6px; overflow: hidden; }
-  .partner-photo img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
-
-  /* Contact */
-  #contact { background: var(--navy); color: #f3f1ec; text-align: center; }
-  #contact h2::after { margin-inline: auto; }
-  #contact .eyebrow { color: #b9c3d1; }
-  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
-  .contact-links a { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 12px 24px; }
-  .contact-links a:hover { background: rgba(255,255,255,.1); }
-  .contact-links svg { width: 20px; height: 20px; }
-
-  footer { background: #172c48; color: #9fadc0; font-size: 14px; padding-block: 24px; text-align: center; }
-
-  @media (max-width: 860px) {
-    nav { display: none; }
-    section { padding-block: 64px; }
-    .mission, .members { grid-template-columns: 1fr; gap: 40px; }
-    .mission figure { aspect-ratio: 4 / 3; }
-    .advisors { grid-template-columns: 1fr; }
-    .members-photo img { aspect-ratio: 4 / 3; }
-    .partners { grid-template-columns: repeat(2, 1fr); }
-    .partners li { height: 96px; padding: 14px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>數字及人文教育協會 | Digital and Humanities Education Association</title>
+  <meta name="description" content="以數字驅動創新，以人文傳承教育。認識數字及人文教育協會的宗旨、活動、教學分享與學科共創者。">
+  <meta property="og:title" content="數字及人文教育協會">
+  <meta property="og:description" content="以數字驅動創新，以人文傳承教育。">
+  <meta property="og:image" content="https://daheassociation.com/images/hero.jpg">
+  <meta property="og:url" content="https://daheassociation.com/">
+  <link rel="icon" type="image/png" href="images/association-logo.png">
+  <link rel="preload" href="fonts/Huninn-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  <script src="cover-motion.js" defer></script>
 </head>
-<body>
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top">數字及人文教育協會</a>
-    <nav aria-label="主選單">
-      <ul>
-        <li><a href="#mission">協會宗旨</a></li>
-        <li><a href="#members">協會成員</a></li>
-        <li><a href="#partners">合作伙伴</a></li>
-        <li><a href="#contact">聯絡我們</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <img src="images/hero.jpg" alt="協會活動現場，講堂內坐滿參加者">
-    <div class="wrap">
-      <p class="kicker">Let’s begin!</p>
-      <h1>數字及人文教育協會</h1>
-      <p class="tagline">以數字驅動創新，以人文傳承教育</p>
+<body data-home>
+  <a class="skip-link" href="#top">跳至主要內容</a>
+  <header class="site-header" data-menu>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="數字及人文教育協會首頁">
+        <img class="brand-mark" src="images/association-logo.png" width="37" height="45" alt="">
+        <span class="brand-name">數字及人文教育協會</span>
+      </a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span><span>選單</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <a href="index.html" aria-current="page">首頁</a>
+        <a href="about.html">協會簡介與成員</a>
+        <a href="events.html">活動與計劃</a>
+        <a href="blog.html">教學分享與專欄</a>
+        <a href="partners.html">合作伙伴</a>
+        <a class="nav-contact" href="partners.html#contact">聯絡我們</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <section id="mission">
-    <div class="wrap mission">
-      <figure><img src="images/mission-photo.jpg" alt="講者於講台分享" loading="lazy"></figure>
-      <div>
-        <p class="eyebrow">Our Mission</p>
-        <h2>協會宗旨</h2>
-        <ol>
-          <li>推動數字科技與教育、人文領域的融合與創新，提升教與學的效能，促進多元化及跨領域的知識交流。</li>
-          <li>促進教育工作者、研究人員及業界之間的合作，推廣數字人文的研究與實踐，培養具創意思維與批判能力的新一代學習者。</li>
-          <li>建立一個開放共享的數字教育與人文資源平台，推動社會大眾對數字人文的認識與參與。</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="members">
-    <div class="wrap">
-      <p class="eyebrow">Our People</p>
-      <h2>協會成員</h2>
-      <figure class="members-photo"><img src="images/members-photo.jpg" alt="協會成員於香港樹仁大學合照" loading="lazy"></figure>
-      <div class="members">
-        <div>
-          <h3>執行委員會</h3>
-          <ul class="roles">
-            <li><span class="role">主席</span><span class="name">余漢培先生</span></li>
-            <li><span class="role">副主席</span><span class="name">潘星宇先生</span></li>
-            <li><span class="role">司庫</span><span class="name">周頴進先生</span></li>
-            <li><span class="role">榮譽顧問</span><span class="name">洪昭隆先生</span></li>
-            <li><span class="role">榮譽顧問</span><span class="name">魏文輝先生</span></li>
-            <li><span class="role">榮譽顧問</span><span class="name">杜展周先生</span></li>
-          </ul>
+  <main id="top" class="home-page" tabindex="-1">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="wrap cover-panel">
+        <div class="cover-copy">
+          <h1 id="cover-title"><span>以數字驅動創新</span> <span>以人文傳承教育</span></h1>
+          <p class="cover-intro">數字及人文教育協會與你，共同探索科技如何拓展數字教育與人文學習。</p>
+          <div class="cover-actions">
+            <a class="button button-primary" href="about.html">認識協會</a>
+            <a class="button button-light" href="events.html">探索活動</a>
+          </div>
         </div>
-        <div>
-          <h3>專業顧問</h3>
-          <ul class="advisors">
-            <li><span class="name">黃岳永教授</span><span class="title">香港科技大學副教授兼高級顧問（創業）</span></li>
-            <li><span class="name">何其亮教授</span><span class="title">香港樹仁大學歷史學系系主任</span></li>
-            <li><span class="name">彭淑敏教授</span><span class="title">香港樹仁大學歷史學系副系主任</span></li>
-            <li><span class="name">莊太量教授</span><span class="title">香港中文大學經濟系副教授</span></li>
-            <li><span class="name">葉德平博士</span><span class="title">香港教育大學課程與教學學系高級講師</span></li>
-            <li><span class="name">蕭欣浩博士</span><span class="title">香港浸會大學中國語言文學系一級講師</span></li>
-            <li><span class="name">黃競聰博士</span><span class="title">長春社高級保育經理（文化保育）</span></li>
-            <li><span class="name">謝思熹博士</span><span class="title">社創校園創辦人</span></li>
-          </ul>
-        </div>
+        <figure class="cover-photo">
+          <img src="images/hero.jpg" width="1800" height="1350" alt="數字及人文教育研討會現場，教育工作者在講堂聆聽分享" fetchpriority="high" decoding="async">
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="partners">
-    <div class="wrap">
-      <p class="eyebrow">Partners</p>
-      <h2>合作伙伴</h2>
-      <ul class="partners">
-        <li><img src="images/partners/shkdi.png" alt="滬港發展聯合研究所" loading="lazy"></li>
-        <li><img src="images/partners/edution.png" alt="Edution Network 教育倡行" loading="lazy"></li>
-        <li><img src="images/partners/shue-yan-history.png" alt="香港樹仁大學歷史學系" loading="lazy"></li>
-        <li><img src="images/partners/cuhk-chinese.png" alt="浸大中文系" loading="lazy"></li>
-        <li><img src="images/partners/conservancy.png" alt="長春社" loading="lazy"></li>
-        <li><img src="images/partners/social-entrepreneurship.png" alt="社創校園" loading="lazy"></li>
-        <li><img src="images/partners/hk-history-culture.png" alt="香港歷史文化研究會" loading="lazy"></li>
-        <li><img src="images/partners/teachernet.png" alt="TeacherNet" loading="lazy"></li>
-        <li><img src="images/partners/hk-schools-tourism.png" alt="Hong Kong Schools Tourism and Cultural Studies Association" loading="lazy"></li>
-        <li><img src="images/partners/you-and-me.png" alt="You and Me 基金會" loading="lazy"></li>
-        <li><img src="images/partners/relearn.png" alt="Re:learn" loading="lazy"></li>
-        <li><img src="images/partners/hkpvta.png" alt="HKPVTA" loading="lazy"></li>
-        <li><img src="images/partners/livtech.png" alt="天翔創科有限公司 LivTech" loading="lazy"></li>
-        <li><img src="images/partners/sen-kids.png" alt="童SEN同戲" loading="lazy"></li>
-      </ul>
-      <figure class="partner-photo"><img src="images/partner-photo.jpg" alt="協會與伙伴合辦的課堂活動" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>聯絡我們</h2>
-      <div class="contact-links">
-        <a href="mailto:info@daheassociation.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          info@daheassociation.com
-        </a>
-        <a href="https://www.instagram.com/daheassociation/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          daheassociation
-        </a>
+    <section class="site-news" id="news" aria-labelledby="news-title">
+      <div class="wrap news-inner">
+        <h2 id="news-title">最新消息</h2>
+        <ul class="news-list">
+          <li>
+            <a href="events.html#lesson-plan-2027">
+              <span class="news-meta"><time datetime="2026-12-16">2026.12.16</time><span>徵集教案</span></span>
+              <span class="news-headline">2027 數字人文優秀教案徵集大賽現正接受報名</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="events.html#young-historians">
+              <span class="news-meta"><time datetime="2026-12-12">2026.12.12</time><span>開幕禮</span></span>
+              <span class="news-headline">第五屆「小小歷史學者培訓計劃」</span>
+              <span class="news-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap">© <span id="y">2026</span> 數字及人文教育協會</div>
-</footer>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <footer class="site-footer compact-footer">
+    <div class="wrap footer-bottom">
+      <p>© <span id="copyright-year">2026</span> 數字及人文教育協會</p>
+      <div class="footer-nav"><a href="partners.html#contact">聯絡我們</a><a href="#top">返回頁首</a></div>
+    </div>
+  </footer>
 </body>
 </html>
