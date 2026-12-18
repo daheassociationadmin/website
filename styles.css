@@ -1083,4 +1083,20 @@ button, summary { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
+/* Image cards for teaching, columns, and media reports */
+.blog-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.blog-post, #teaching .article-card, #press .press-card {
+  --card-pad: clamp(1.1rem, 2.6vw, 2rem);
+  display: flex; flex-direction: column; gap: 0; overflow: hidden; padding: var(--card-pad);
+}
+.blog-post::before, #teaching .article-card::before, #press .press-card::before {
+  content: ""; display: block; flex: none; aspect-ratio: 16 / 9;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.2rem;
+  background: var(--mist) url("images/hero.jpg") center / cover no-repeat;
+}
+.blog-post .post-meta { padding-top: 0; margin-bottom: .85rem; }
+.blog-post .post-body h3 { font-size: clamp(1.13rem, 1.65vw, 1.42rem); letter-spacing: normal; }
+@media (max-width: 66rem) { .blog-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 42rem) { .blog-feed { grid-template-columns: minmax(0, 1fr); } }
+
 
