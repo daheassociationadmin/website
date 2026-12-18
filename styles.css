@@ -1094,6 +1094,39 @@ button, summary { cursor: pointer; }
   margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.2rem;
   background: var(--mist) url("images/hero.jpg") center / cover no-repeat;
 }
+#articles #qin-classroom::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/bc206660-c198-4a19-88a9-409aa8627bee.png"); }
+#articles #data-driven-learning::before { display: block; background-image: url("https://hkeri.org/uploads/images/ae7a2a19-f78b-44f7-ad3b-36628e957624.jpeg"); }
+
+
+/* Images matched to their original articles. */
+.blog-post::before, #teaching .article-card::before, #press .press-card::before { display: none; background-image: none; }
+#articles #yuan-shikai::before { display: block; background-image: url("https://dw-media.wenweipo.com/dams/wwpproduct/image/202612/04/6b11cc87e4b08bfc21029a94.jpg"); }
+#articles #values-and-fieldwork::before { display: block; background-image: url("https://dw-media.wenweipo.com/dams/wwpproduct/image/202611/20/6aff598be4b0f8c5b4161ceb.jpg"); }
+#articles #history-hints::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/28f8723b-4334-4aa2-8892-c59877c3d274.png"); }
+#articles #ai-history-class::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/7fd147eb-bce5-4385-b17a-73553b437f41.png"); }
+#articles #history-sources::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/b26f8e77-7cdb-4708-8a4f-37031eb8cacf.jpeg"); }
+#articles #tuen-mun-river::before { display: block; background-image: url("https://dw-media.wenweipo.com/dams/wwpproduct/image/202610/20/6ad6fecbe4b0923ff43e32dc.jpg"); }
+#articles #qin-walkthrough::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/7cdd440d-9643-4c48-910a-deffe4671bed.png"); }
+#articles #history-literacy::before { display: block; background-image: url("https://hkeri.org/uploads/images/7d8d907d-57a7-4bbc-9c7e-0f8b2e27c927.jpeg"); }
+#articles #citizenship-education::before { display: block; background-image: url("https://hkeri.org/uploads/images/eb6c9c86-ae74-478b-8335-bbb2c2471f15.jpeg"); }
+#articles #student-needs::before { display: block; background-image: url("https://dw-media.wenweipo.com/dams/wwpproduct/image/202609/11/6aa30d67e4b08c07fd1627af.jpg"); }
+#articles #sham-shui-po::before { display: block; background-image: url("https://hkeri.org/uploads/images/0cfac760-9f55-4a2b-b35b-6da30f8d3290.jpeg"); }
+#articles #artefacts-and-ai::before { display: block; background-image: url("https://hkeri.org/uploads/images/6b3ea583-1cd7-4e10-bf13-04db858db892.jpeg"); }
+#articles #history-assessment::before { display: block; background-image: url("https://www.hkeri.org/uploads/images/17b2f7aa-0bfc-445a-b228-3891369c899d.png"); }
+#articles #history-through-play::before { display: block; background-image: url("https://hkeri.org/uploads/images/d198fecc-1b7c-4630-9163-b6905773a383.png"); }
+#articles #shanghai-seoul::before { display: block; background-image: url("https://hkeri.org/uploads/images/7299804f-e493-4030-91e4-2546ad3957e7.jpeg"); }
+#articles #lei-yue-mun::before { display: block; background-image: url("https://hkeri.org/uploads/images/0b1a795e-6cb8-4fe8-b179-faf9cd1f2574.png"); }
+#articles #cyber-trade::before { display: block; background-image: url("https://hkeri.org/uploads/images/dcc9eddd-bb7c-479b-8db2-dff494925f5a.jpeg"); }
+#articles #text-and-representation::before { display: block; background-image: url("https://hkeri.org/uploads/images/618ba8ed-1ba5-47fa-9b1f-9055954cf453.png"); }
+#articles #peace-education::before { display: block; background-image: url("https://hkeri.org/uploads/images/d5b127ac-f5aa-4107-ae9d-0c1395f8fe74.png"); }
+#teaching .article-card:has(a[href="#sham-shui-po"])::before { display: block; background-image: url("https://hkeri.org/uploads/images/0cfac760-9f55-4a2b-b35b-6da30f8d3290.jpeg"); }
+#teaching .article-card:has(a[href="#cyber-trade"])::before { display: block; background-image: url("https://hkeri.org/uploads/images/dcc9eddd-bb7c-479b-8db2-dff494925f5a.jpeg"); }
+#press .press-card:has(a[href*="edu.hkej.com/php/article.detail.php?aid=65276"])::before { display: block; background-image: url("https://static.hkej.com/iknow/ftp/iknow/images/65276/800_65276_5aa3968d7655e8416675a6c7b120befb.png"); }
+#press .press-card:has(a[href*="hk01.com/"])::before { display: block; background-image: url("https://cdn.hk01.com/di/media/images/dw/20260511/1130576917435518976891673.jpeg/1xjO3GE9CDwp6OQGyYF9Z3KXHr3bYnRKbPnlgmz55YI"); }
+#press .press-card:has(a[href*="hkcd.com.hk/"])::before { display: block; background-image: url("images/events/lesson-plan-awards.jpg"); }
+#press .press-card:has(a[href*="newsletter.hksyu.edu/"])::before { display: block; background-image: url("https://newsletter.hksyu.edu/wp-content/uploads/2026/09/History-20260801.jpg"); }
+#press .press-card:has(a[href*="hk01.com/"])::before { background-size: contain; background-color: #081d35; }
+
 .blog-post .post-meta { padding-top: 0; margin-bottom: .85rem; }
 .blog-post .post-body h3 { font-size: clamp(1.13rem, 1.65vw, 1.42rem); letter-spacing: normal; }
 @media (max-width: 66rem) { .blog-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
