@@ -201,12 +201,27 @@ function initializeJournal() {
   openArticleFromLocation();
 }
 
+// Keep legacy contact URLs working while directing every navigation link to the dedicated page.
+function initializeContactLinks() {
+  for (const link of document.querySelectorAll('a[href="partners.html#contact"], a[href="partners.html#contact-title"]')) {
+    link.setAttribute("href", "contact.html");
+  }
+  function forwardLegacyContact() {
+    if (window.location.pathname.endsWith("/partners.html") &&
+        ["#contact", "#contact-title"].includes(window.location.hash)) {
+      window.location.replace("contact.html" + window.location.hash);
+    }
+  }
+  window.addEventListener("hashchange", forwardLegacyContact);
+  forwardLegacyContact();
+}
+
 function initializeHomeLinks() {
   if (!document.body.hasAttribute("data-home")) return;
 
   const destinations = [
     ["about.html", [
-      "mission", "members",
+      "mission", "join", "members",
     ]],
     ["events.html", [
       "events", "event-count", "organized-events", "lesson-plan-2027",
@@ -219,9 +234,8 @@ function initializeHomeLinks() {
     ["blog.html", [
       "articles", "teaching", "press",
     ]],
-    ["partners.html", [
-      "partners", "contact",
-    ]],
+    ["partners.html", ["partners"]],
+    ["contact.html", ["contact"]],
   ];
 
   function forwardMovedAnchor() {
@@ -235,6 +249,7 @@ function initializeHomeLinks() {
   forwardMovedAnchor();
 }
 
+initializeContactLinks();
 initializeMenu();
 initializeHomeLinks();
 initializeEvents();
